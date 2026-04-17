@@ -30,15 +30,15 @@ public class Gestante {
     public void setDataDaGestacao(LocalDate dataDaGestacao) {
         try {
             LocalDate dataAtual = LocalDate.now();
-            LocalDate noveMesesAtras = LocalDate.now().minusMonths(9);
-            if (!dataDaGestacao.isBefore(noveMesesAtras) && !dataDaGestacao.isAfter(dataAtual)) {
+            Period periodo = Period.between(dataDaGestacao, dataAtual);
+            if (periodo.getYears() == 0 && periodo.getMonths() <= 9) {
                 this.dataDaGestacao = dataDaGestacao;
             } else {
                 throw new Exception("ERRO: Data de gestação fora do período permitido");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,e.getMessage());
-            System.exit(0);
+            System.exit(0); // encerrando programa após mensagem de erro
         }
     }
 
